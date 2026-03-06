@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crimson: #C41E3A;
+  --crimson-dark: #A3172F;
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --gray-light: #F5F5F5;
+  --gray-mid: #E0E0E0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-black antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Typography */
+.font-editorial {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.text-crimson {
+  color: var(--crimson);
+}
+
+.bg-crimson {
+  background-color: var(--crimson);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--crimson);
+}
+
+/* Section divider */
+.section-divider {
+  @apply border-t border-gray-200;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Editorial image frame */
+.img-frame {
+  @apply relative overflow-hidden;
+}
+
+.img-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+/* Red accent line */
+.accent-line {
+  @apply block w-12 h-0.5 bg-crimson-600 mb-4;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply inline-flex items-center gap-2 bg-crimson-600 text-white px-6 py-3 text-sm font-medium tracking-wider uppercase transition-all duration-300 hover:bg-crimson-700 hover:gap-3;
+}
+
+.btn-outline {
+  @apply inline-flex items-center gap-2 border border-black text-black px-6 py-3 text-sm font-medium tracking-wider uppercase transition-all duration-300 hover:bg-black hover:text-white;
+}
+
+.btn-outline-white {
+  @apply inline-flex items-center gap-2 border border-white text-white px-6 py-3 text-sm font-medium tracking-wider uppercase transition-all duration-300 hover:bg-white hover:text-black;
+}
+
+/* Card hover */
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+/* Image placeholder */
+.img-placeholder {
+  @apply bg-gray-100 flex items-center justify-center relative overflow-hidden;
+}
+
+.img-placeholder::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200;
+}
+
+/* Masonry grid */
+.masonry-grid {
+  columns: 3;
+  column-gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* Sticky nav shadow */
+.nav-scrolled {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
