@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowRight, Calendar, MapPin, Users, Clock } from "lucide-react";
+import { ArrowRight, Calendar, MapPin, Users, Clock, DollarSign } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useGSAP } from "@/hooks/useGSAP";
 
@@ -13,50 +13,102 @@ const missionPoints = [
   "Promote Macedonian culture and identity worldwide",
 ];
 
-const highlights = [
-  "Work in professional internships",
-  "Discover Macedonian culture and history",
-  "Explore heritage sites and cities",
-  "Connect with local youth",
-  "Participate in heritage weekends",
-  "Build lifelong friendships",
-];
-
-const internshipFields = [
-  "Technology",
-  "Media",
-  "Law",
-  "Environmental Advocacy",
-  "Healthcare",
-  "Finance",
-  "Nonprofit Development",
+const scheduleItems = [
+  {
+    day: "Day 1",
+    title: "Arrive in Ohrid",
+    desc: "Register at the hotel designated for overseas participants. Pick up your information packet. Use free time to recover from jet lag, browse the shops, stroll the bazaars, and discover the attractions Ohrid offers.",
+  },
+  {
+    day: "Day 2",
+    title: "Opening Session",
+    desc: "Attend the opening session for Birthright Macedonia and meet your fellow participants and staff members. Depart and meet your Host Family.",
+  },
+  {
+    day: "Day 3",
+    title: "Internship Begins",
+    desc: "Visit the site of your internship and meet your Macedonian co-workers. Become acclimated with your work environment and begin work in your chosen field.",
+  },
+  {
+    day: "Days 4 – 20",
+    title: "Immersion",
+    desc: "Become immersed in your internship work. Learn new work procedures and share your knowledge and experiences. After hours, socialize with internship colleagues and other Birthright participants — building lasting friendships.",
+  },
+  {
+    day: "Day 21",
+    title: "Closing Ceremonies",
+    desc: "Participate in the closing ceremonies of Birthright Macedonia. Say farewell to your fellow participants, Host Family, and staff members.",
+  },
+  {
+    day: "Day 22",
+    title: "Depart",
+    desc: "Depart Ohrid and head for home — or remain in Macedonia to continue your experience.",
+  },
 ];
 
 const programDetails = [
   {
     icon: <Clock size={18} />,
     label: "Time Frame",
-    value: "3 weeks in Macedonia during the summer session",
+    value: "3 weeks in Macedonia (June 26 – July 17, 2026). Participants who wish to remain beyond the Summer Session may do so at their discretion.",
   },
   {
     icon: <MapPin size={18} />,
     label: "Location",
-    value: "The 2026 program will take place in Ohrid",
+    value: "Summer Session 2026 takes place in Ohrid. Bitola is subject to availability if five or more students sign up.",
   },
   {
     icon: <Users size={18} />,
     label: "Age Requirement",
-    value: "Participants must be 18 years or older",
+    value: "Participants must be 18 years or older on the first day of the Birthright Macedonia Summer Session.",
   },
   {
     icon: <Calendar size={18} />,
     label: "Accommodations",
-    value: "Participants stay with Macedonian host families or approved accommodations arranged by the program",
+    value: "Participants are housed with Macedonian Host Families who provide room and board. Alternatively, participants may stay with relatives in Skopje or Bitola as a private arrangement.",
   },
 ];
 
+const internshipFields = [
+  "Technology",
+  "Media Production",
+  "Law & Justice",
+  "Environmental Advocacy",
+  "Healthcare",
+  "Finance",
+  "Nonprofit Development",
+  "Veterinary Medicine",
+];
+
+const freeTimeItems = [
+  "Spend free time exploring the myriad opportunities Macedonia offers",
+  "Participate in three heritage weekends discovering culture, history, and natural beauty",
+  "Interact and socialize with fellow Birthright participants and internship colleagues",
+  "Socialize with native Macedonian youth and local communities",
+  "Visit family relatives living in Macedonia",
+  "Enjoy the friendliness of the Macedonian people and the beauty of the country",
+];
+
+const costs = [
+  {
+    item: "Application Fee",
+    note: "$850 if paid on or before May 15, 2026. Non-refundable upon acceptance.",
+    highlight: true,
+  },
+  { item: "Round-trip flight to Macedonia", note: "From your departure city", highlight: false },
+  { item: "Passport & visa expenses", note: "If applicable", highlight: false },
+  { item: "Medical / accident / travel insurance", note: "Required for all participants", highlight: false },
+  {
+    item: "Meals & hotel — first and last day",
+    note: "Accommodations are covered by Host Families for all other days",
+    highlight: false,
+  },
+  { item: "Travel costs during free time", note: "Personal travel within Macedonia", highlight: false },
+  { item: "Food during free time", note: "Some meals during free hours may need to be purchased", highlight: false },
+  { item: "Personal & miscellaneous items", note: "At your discretion", highlight: false },
+];
+
 export default function Birthright() {
-  // Hero banner animations (ScrollTrigger on the dark banner itself)
   const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,8 +127,7 @@ export default function Birthright() {
     return () => ctx.revert();
   }, []);
 
-  // About section animations
-  const aboutRef = useGSAP((gsap, ST) => {
+  const aboutRef = useGSAP((gsap) => {
     gsap.fromTo("[data-ba='label']", { y: 20, autoAlpha: 0 }, {
       y: 0, autoAlpha: 1, duration: 0.7,
       scrollTrigger: { trigger: "[data-ba='label']", start: "top 88%" },
@@ -95,8 +146,18 @@ export default function Birthright() {
     });
   });
 
-  // Details section animations
-  const detailsRef = useGSAP((gsap, ST) => {
+  const scheduleRef = useGSAP((gsap) => {
+    gsap.fromTo("[data-bs='header']", { y: 35, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out",
+      scrollTrigger: { trigger: "[data-bs='header']", start: "top 88%" },
+    });
+    gsap.fromTo("[data-bs='item']", { x: -30, autoAlpha: 0 }, {
+      x: 0, autoAlpha: 1, duration: 0.6, stagger: 0.1,
+      scrollTrigger: { trigger: "[data-bs='list']", start: "top 85%" },
+    });
+  });
+
+  const detailsRef = useGSAP((gsap) => {
     gsap.fromTo("[data-bd='header']", { y: 35, autoAlpha: 0 }, {
       y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out",
       scrollTrigger: { trigger: "[data-bd='header']", start: "top 88%" },
@@ -111,23 +172,33 @@ export default function Birthright() {
     });
   });
 
-  // Highlights + cost + CTA animations
-  const closingRef = useGSAP((gsap, ST) => {
-    gsap.fromTo("[data-bc='hl-label']", { y: 25, autoAlpha: 0 }, {
-      y: 0, autoAlpha: 1, duration: 0.8,
-      scrollTrigger: { trigger: "[data-bc='hl-label']", start: "top 88%" },
+  const internshipRef = useGSAP((gsap) => {
+    gsap.fromTo("[data-bi='header']", { y: 30, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out",
+      scrollTrigger: { trigger: "[data-bi='header']", start: "top 88%" },
     });
-    gsap.fromTo("[data-bc='hl-item']", { x: -20, autoAlpha: 0 }, {
+    gsap.fromTo("[data-bi='text']", { y: 25, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1,
+      scrollTrigger: { trigger: "[data-bi='text']", start: "top 85%" },
+    });
+    gsap.fromTo("[data-bi='ft-item']", { x: -20, autoAlpha: 0 }, {
       x: 0, autoAlpha: 1, duration: 0.5, stagger: 0.07,
-      scrollTrigger: { trigger: "[data-bc='highlights']", start: "top 85%" },
+      scrollTrigger: { trigger: "[data-bi='freetime']", start: "top 85%" },
     });
+  });
+
+  const closingRef = useGSAP((gsap) => {
     gsap.fromTo("[data-bc='cost-label']", { y: 25, autoAlpha: 0 }, {
       y: 0, autoAlpha: 1, duration: 0.8,
       scrollTrigger: { trigger: "[data-bc='cost-label']", start: "top 88%" },
     });
     gsap.fromTo("[data-bc='cost-item']", { y: 20, autoAlpha: 0 }, {
-      y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.08,
+      y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.07,
       scrollTrigger: { trigger: "[data-bc='costs']", start: "top 85%" },
+    });
+    gsap.fromTo("[data-bc='camp']", { y: 20, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.7,
+      scrollTrigger: { trigger: "[data-bc='camp']", start: "top 90%" },
     });
     gsap.fromTo("[data-bc='cta']", { y: 40, autoAlpha: 0, scale: 0.98 }, {
       y: 0, autoAlpha: 1, scale: 1, duration: 1.0, ease: "expo.out",
@@ -138,7 +209,7 @@ export default function Birthright() {
   return (
     <section id="birthright" className="border-t border-gray-200">
 
-      {/* Hero banner */}
+      {/* ── Hero banner ── */}
       <div ref={bannerRef} className="bg-black text-white py-24 lg:py-36 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/70">
           <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-black opacity-90" />
@@ -146,23 +217,18 @@ export default function Birthright() {
             <div className="w-1/2 h-full bg-gradient-to-l from-gray-800/40 to-transparent flex items-center justify-center">
               <div className="text-center text-gray-600 p-8">
                 <div className="text-xs tracking-widest uppercase mb-2">Replace with</div>
-                <div className="text-xs tracking-widest uppercase font-medium">
-                  /images/genm-ohrid.jpg
-                </div>
+                <div className="text-xs tracking-widest uppercase font-medium">/images/genm-ohrid.jpg</div>
               </div>
             </div>
           </div>
         </div>
-
         <div className="absolute left-0 top-0 bottom-0 w-1 bg-crimson-600" />
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div data-br="eyebrow" className="flex items-center gap-3 mb-6">
               <span className="block w-8 h-px bg-crimson-600" />
-              <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-400">
-                Program
-              </span>
+              <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-400">Program</span>
             </div>
 
             <h2 data-br="title" className="font-editorial text-5xl md:text-6xl lg:text-7xl font-bold leading-none tracking-tight mb-4">
@@ -178,15 +244,11 @@ export default function Birthright() {
             <div data-br="dates" className="border border-gray-700 inline-flex flex-col sm:flex-row gap-6 sm:gap-12 p-6 mb-10">
               <div>
                 <div className="text-xs text-gray-500 tracking-widest uppercase mb-1">Program Dates</div>
-                <div className="font-editorial text-xl font-bold text-white">
-                  June 26 – July 17, 2026
-                </div>
+                <div className="font-editorial text-xl font-bold text-white">June 26 – July 17, 2026</div>
               </div>
               <div className="border-t sm:border-t-0 sm:border-l border-gray-700 sm:pl-12">
                 <div className="text-xs text-gray-500 tracking-widest uppercase mb-1">Application Deadline</div>
-                <div className="font-editorial text-xl font-bold text-crimson-400">
-                  May 15, 2026
-                </div>
+                <div className="font-editorial text-xl font-bold text-crimson-400">May 15, 2026</div>
               </div>
             </div>
 
@@ -202,44 +264,31 @@ export default function Birthright() {
         </div>
       </div>
 
-      {/* About the program */}
+      {/* ── About the program ── */}
       <div ref={aboutRef} className="py-20 lg:py-28 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
-
           <div className="lg:col-span-7">
             <div data-ba="label" className="mb-8">
               <span className="accent-line" />
-              <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">
-                About the Program
-              </span>
+              <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">About the Program</span>
             </div>
-
             <div className="space-y-5 text-gray-600 leading-relaxed">
               <p data-ba="text" className="text-lg text-black font-editorial">
-                Birthright Macedonia offers Macedonian youth from around the world
-                the opportunity to reconnect with their heritage through an immersive
-                three-week experience in their ancestral homeland.
+                Birthright Macedonia offers Macedonian youth from around the world the opportunity to reconnect
+                with their heritage through an immersive three-week experience in their ancestral homeland.
               </p>
               <p data-ba="text">
-                Participants live with local host families, engage in meaningful
-                internship experiences, and build friendships with Macedonians
-                from across the diaspora and within Macedonia.
+                Participants live with local Host Families, engage in meaningful internship experiences, and build
+                friendships with Macedonians from across the diaspora and within Macedonia itself.
               </p>
               <p data-ba="text">
-                The program allows young Macedonians to rediscover their identity
-                not simply as visitors, but as{" "}
-                <span className="text-crimson-600 font-medium">
-                  contributors to a living culture and community
-                </span>
-                .
+                The program allows young Macedonians to rediscover their identity not simply as visitors, but as{" "}
+                <span className="text-crimson-600 font-medium">contributors to a living culture and community</span>.
               </p>
               <p data-ba="text">
-                For over a decade, Birthright Macedonia has brought together
-                young Macedonians from multiple continents,{" "}
-                <span className="text-black font-semibold">
-                  empowering identity, leadership, and lifelong connections
-                </span>
-                .
+                For over a decade, Birthright Macedonia has brought together young Macedonians from multiple
+                continents,{" "}
+                <span className="text-black font-semibold">empowering identity, leadership, and lifelong connections</span>.
               </p>
             </div>
           </div>
@@ -260,17 +309,61 @@ export default function Birthright() {
         </div>
       </div>
 
-      {/* Program details */}
-      <div ref={detailsRef} className="bg-gray-50 py-20 lg:py-28 border-t border-gray-200">
+      {/* ── Day-by-Day Schedule ── */}
+      <div ref={scheduleRef} className="bg-gray-50 py-20 lg:py-28 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div data-bs="header" className="mb-12">
+            <span className="accent-line" />
+            <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">Schedule</span>
+            <h3 className="font-editorial text-3xl md:text-4xl font-bold mt-4">A typical Summer Session.</h3>
+            <p className="text-gray-500 mt-3 text-sm max-w-xl">
+              A Birthright Macedonia Summer Session consists of 3 full weeks in Macedonia (June 26 – July 17, 2026).
+              Deadline for application is{" "}
+              <span className="text-crimson-600 font-medium">May 15, 2026</span>.
+            </p>
+          </div>
+
+          <div data-bs="list" className="relative">
+            {/* Vertical line */}
+            <div className="absolute left-[5.5rem] top-0 bottom-0 w-px bg-gray-200 hidden md:block" />
+
+            <div className="space-y-0">
+              {scheduleItems.map((item, i) => (
+                <div
+                  key={i}
+                  data-bs="item"
+                  className="grid md:grid-cols-[7rem_1fr] gap-4 md:gap-8 group"
+                >
+                  {/* Day label */}
+                  <div className="md:text-right pt-6 md:pt-8 shrink-0">
+                    <span className="text-xs font-bold tracking-widest uppercase text-crimson-600">
+                      {item.day}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="relative pb-8 md:pb-10 pl-0 md:pl-8 border-b border-gray-100 last:border-b-0">
+                    {/* Dot */}
+                    <div className="hidden md:block absolute left-0 top-9 w-2.5 h-2.5 rounded-full bg-crimson-600 -translate-x-[calc(50%+0.5px)] ring-4 ring-gray-50" />
+                    <div className="pt-6 md:pt-7">
+                      <h4 className="font-semibold text-black mb-2">{item.title}</h4>
+                      <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Program Details ── */}
+      <div ref={detailsRef} className="py-20 lg:py-28 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div data-bd="header" className="mb-12">
             <span className="accent-line" />
-            <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">
-              Program Details
-            </span>
-            <h3 className="font-editorial text-3xl md:text-4xl font-bold mt-4">
-              Everything you need to know.
-            </h3>
+            <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">Program Details</span>
+            <h3 className="font-editorial text-3xl md:text-4xl font-bold mt-4">Everything you need to know.</h3>
           </div>
 
           <div data-bd="grid" className="grid md:grid-cols-2 gap-px bg-gray-200">
@@ -288,102 +381,142 @@ export default function Birthright() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
 
-          <div data-bd="fields" className="mt-8 bg-white border border-gray-200 p-8">
-            <div className="text-xs font-medium tracking-widest uppercase text-gray-400 mb-4">
-              Internship Fields
+      {/* ── Internships & Free Time ── */}
+      <div ref={internshipRef} className="bg-gray-50 py-20 lg:py-28 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+            {/* Internships */}
+            <div>
+              <div data-bi="header" className="mb-8">
+                <span className="accent-line" />
+                <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">Internships</span>
+                <h3 className="font-editorial text-3xl font-bold mt-4">Real-world experience.</h3>
+              </div>
+              <div className="space-y-4 text-sm text-gray-600 leading-relaxed">
+                <p data-bi="text">
+                  As a participant, you are assigned a pre-designated internship work program that complements
+                  your academic, career goals, or general interests.
+                </p>
+                <p data-bi="text">
+                  You will work alongside native Macedonians, becoming fully immersed in the work and
+                  aspirations of the Macedonian people, gaining hands-on experience in your field.
+                </p>
+                <p data-bi="text">
+                  At the conclusion, you will receive a{" "}
+                  <span className="text-black font-medium">Certificate of Completion</span>. You may also
+                  be eligible to earn undergraduate college credit, subject to your institution&apos;s requirements.
+                </p>
+              </div>
+
+              <div data-bd="fields" className="mt-8 bg-white border border-gray-200 p-6">
+                <div className="text-xs font-medium tracking-widest uppercase text-gray-400 mb-4">
+                  Previous Internship Fields
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {internshipFields.map((field) => (
+                    <span
+                      key={field}
+                      data-bd="field"
+                      className="border border-gray-300 text-xs tracking-widest uppercase px-3 py-2 text-gray-600 hover:border-crimson-600 hover:text-crimson-600 transition-colors duration-200"
+                    >
+                      {field}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              {internshipFields.map((field) => (
-                <span
-                  key={field}
-                  data-bd="field"
-                  className="border border-gray-300 text-xs tracking-widest uppercase px-4 py-2 text-gray-600 hover:border-crimson-600 hover:text-crimson-600 transition-colors duration-200"
-                >
-                  {field}
-                </span>
-              ))}
+
+            {/* Free Time */}
+            <div>
+              <div data-bi="header" className="mb-8">
+                <span className="accent-line" />
+                <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">Free Time</span>
+                <h3 className="font-editorial text-3xl font-bold mt-4">Beyond the internship.</h3>
+              </div>
+              <p data-bi="text" className="text-sm text-gray-600 leading-relaxed mb-6">
+                During non-work hours and weekends, participants have opportunities to meet, interact, and
+                socialize with fellow participants, local Macedonian youth, and become fully immersed in all
+                aspects of their assigned location.
+              </p>
+              <div data-bi="freetime" className="space-y-3">
+                {freeTimeItems.map((item, i) => (
+                  <div
+                    key={i}
+                    data-bi="ft-item"
+                    className="flex gap-3 text-sm text-gray-600 leading-relaxed p-3 border border-gray-100 hover:border-crimson-200 hover:bg-red-50 transition-colors duration-200"
+                  >
+                    <span className="text-crimson-600 font-bold shrink-0 mt-0.5">+</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Highlights, cost, and CTA */}
+      {/* ── Costs & CTA ── */}
       <div ref={closingRef} className="py-20 lg:py-28 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16">
 
-            {/* Experience highlights */}
-            <div>
-              <div data-bc="hl-label" className="mb-8">
-                <span className="accent-line" />
-                <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">
-                  Experience Highlights
-                </span>
-                <h3 className="font-editorial text-3xl font-bold mt-4">
-                  What you&apos;ll experience.
-                </h3>
-              </div>
-              <div data-bc="highlights" className="grid grid-cols-1 gap-4">
-                {highlights.map((item, i) => (
-                  <div
-                    key={i}
-                    data-bc="hl-item"
-                    className="flex items-center gap-4 p-4 border border-gray-100 hover:border-crimson-200 hover:bg-red-50 transition-colors duration-200"
-                  >
-                    <span className="w-6 h-6 rounded-full bg-crimson-600 text-white text-xs flex items-center justify-center font-bold shrink-0">
-                      {i + 1}
-                    </span>
-                    <span className="text-sm text-gray-700">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* Costs */}
+          <div data-bc="cost-label" className="mb-10">
+            <span className="accent-line" />
+            <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">Costs & Accommodations</span>
+            <h3 className="font-editorial text-3xl md:text-4xl font-bold mt-4">Participant responsibilities.</h3>
+            <p className="text-gray-500 mt-3 text-sm max-w-xl">
+              Host Families provide room and board for the duration of the program. The following costs
+              are the responsibility of each overseas participant.
+            </p>
+          </div>
 
-            {/* Cost info */}
-            <div>
-              <div data-bc="cost-label" className="mb-8">
-                <span className="accent-line" />
-                <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">
-                  Cost Information
-                </span>
-                <h3 className="font-editorial text-3xl font-bold mt-4">
-                  Participant responsibilities.
-                </h3>
-              </div>
-              <div data-bc="costs" className="space-y-4">
-                {[
-                  { item: "Application Fee", note: "$850 if paid before May 15, 2026", highlight: true },
-                  { item: "Flights to Macedonia", note: "Round-trip from your departure city", highlight: false },
-                  { item: "Travel Insurance", note: "Required for all participants", highlight: false },
-                  { item: "Personal Expenses", note: "During free time throughout the program", highlight: false },
-                ].map((cost) => (
-                  <div
-                    key={cost.item}
-                    data-bc="cost-item"
-                    className={`p-5 border ${cost.highlight ? "border-crimson-200 bg-red-50" : "border-gray-200"}`}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div className={`font-medium text-sm ${cost.highlight ? "text-crimson-600" : "text-black"}`}>
-                          {cost.item}
-                        </div>
-                        <div className="text-xs text-gray-500 mt-1">{cost.note}</div>
-                      </div>
-                      {cost.highlight && (
-                        <span className="text-xs bg-crimson-600 text-white px-2 py-1 shrink-0">
-                          Early Deadline
-                        </span>
-                      )}
+          <div data-bc="costs" className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-200 mb-10">
+            {costs.map((cost) => (
+              <div
+                key={cost.item}
+                data-bc="cost-item"
+                className={`p-6 flex flex-col gap-2 ${cost.highlight ? "bg-red-50" : "bg-white"}`}
+              >
+                <div className="flex items-start gap-2">
+                  <DollarSign size={14} className={`mt-0.5 shrink-0 ${cost.highlight ? "text-crimson-600" : "text-gray-300"}`} />
+                  <div>
+                    <div className={`text-sm font-semibold leading-snug ${cost.highlight ? "text-crimson-600" : "text-black"}`}>
+                      {cost.item}
                     </div>
+                    <div className="text-xs text-gray-500 mt-1 leading-relaxed">{cost.note}</div>
                   </div>
-                ))}
+                </div>
+                {cost.highlight && (
+                  <span className="self-start text-xs bg-crimson-600 text-white px-2 py-0.5 mt-1">
+                    Deadline May 15
+                  </span>
+                )}
               </div>
-            </div>
+            ))}
+          </div>
+
+          {/* Camp counselor note */}
+          <div data-bc="camp" className="mb-16 border border-gray-200 bg-gray-50 p-6 flex flex-col sm:flex-row gap-4 items-start">
+            <div className="w-2 h-2 bg-crimson-600 rounded-full shrink-0 mt-2" />
+            <p className="text-sm text-gray-600 leading-relaxed">
+              <span className="font-semibold text-black">Interested in staying a week longer?</span>{" "}
+              Be a camp counselor for the Summer Youth Orthodox Camp in Bitola. Contact Gordan Jordanov at{" "}
+              <a
+                href="mailto:gjordanov@umdiaspora.org"
+                className="text-crimson-600 hover:underline font-medium"
+              >
+                gjordanov@umdiaspora.org
+              </a>{" "}
+              for more details.
+            </p>
           </div>
 
           {/* CTA Banner */}
-          <div data-bc="cta" className="mt-20 bg-black text-white p-10 lg:p-16 text-center relative overflow-hidden">
+          <div data-bc="cta" className="bg-black text-white p-10 lg:p-16 text-center relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-black to-gray-900" />
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-crimson-600" />
             <div className="relative">
@@ -393,7 +526,7 @@ export default function Birthright() {
                 <span className="text-crimson-500">2026 Summer Session.</span>
               </h3>
               <p className="text-gray-400 mb-10 text-lg">
-                Apply today and experience your heritage.
+                Apply by May 15, 2026 and experience your heritage.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
@@ -403,10 +536,13 @@ export default function Birthright() {
                   Apply Now
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </button>
-                <button className="btn-outline-white group">
-                  Learn More
+                <a
+                  href="mailto:gjordanov@umdiaspora.org"
+                  className="btn-outline-white group"
+                >
+                  Contact Us
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
