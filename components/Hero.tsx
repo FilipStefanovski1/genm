@@ -76,13 +76,6 @@ export default function Hero() {
         "-=0.4"
       );
 
-      // Scroll indicator fades in last
-      tl.fromTo(
-        "[data-h='scroll']",
-        { autoAlpha: 0 },
-        { autoAlpha: 1, duration: 0.6 },
-        "-=0.2"
-      );
     }, containerRef);
 
     return () => ctx.revert();
@@ -223,14 +216,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div
-        data-h="scroll"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs tracking-widest uppercase text-gray-400">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-gray-400 to-transparent animate-bounce" />
-      </div>
     </section>
   );
 }
