@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ArrowRight, Calendar, MapPin, Users, Clock, DollarSign } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Calendar, MapPin, Users, Clock, DollarSign, ChevronDown } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useGSAP } from "@/hooks/useGSAP";
 
@@ -108,7 +108,70 @@ const costs = [
   { item: "Personal & miscellaneous items", note: "At your discretion", highlight: false },
 ];
 
+type HelpfulEntry =
+  | { title: string; items: string[]; content?: never }
+  | { title: string; content: string; items?: never };
+
+const helpfulInfo: HelpfulEntry[] = [
+  {
+    title: "Clothing to Bring",
+    items: [
+      "Short-sleeved shirts or T-shirts",
+      "Jeans / pants / sweats",
+      "Shorts",
+      "Sweater or jacket (rainproof is ideal)",
+      "Bathing suit",
+      "Sleepwear",
+      "Underwear, socks, handkerchiefs",
+      "Sneakers / comfortable shoes",
+      "Wristwatch and alarm clock",
+      "Shower footwear (flip-flops)",
+    ],
+  },
+  {
+    title: "Miscellaneous Items to Bring",
+    items: [
+      "Passport (see Passport section below)",
+      "All medicines (including copies of prescriptions)",
+      "Water bottle",
+      "Prescription glasses / contact lenses and related supplies",
+      "Cash / ATM card / credit card",
+      "Adapter for electrical appliances",
+      "Suitcase lock",
+      "Books / reading material",
+      "Camera, charger / batteries",
+      "Journal / address book",
+      "Mini flashlight or penlight",
+      "Plastic bags for wet or dirty clothes",
+      "Sunglasses",
+      "Sunscreen",
+      "Toiletries (deodorant, toothbrush, etc.)",
+      "Umbrella (small)",
+    ],
+  },
+  {
+    title: "Useful Reminders",
+    items: [
+      "If you can't lift your suitcase yourself, you probably over-packed.",
+      "Remember to leave space in your suitcase for gifts and souvenirs.",
+      "You will be responsible for packing and moving your own bags during your stay in Macedonia.",
+      "Don't panic if you forget something — you can always buy it in Macedonia.",
+    ],
+  },
+  {
+    title: "Passport & Entry Requirements",
+    content:
+      "You must have a valid passport to travel to Macedonia. Check with your closest Macedonian consulate or embassy to determine if you need a visa. If you do not already have a passport, begin obtaining one as soon as possible — your passport number is required on the application. You are required to register with the Macedonian police within 24 hours of your arrival in Macedonia.",
+  },
+  {
+    title: "Currency & Money",
+    content:
+      "The currency in Macedonia is the Denar. You can bring money in several ways: bring cash and convert it to denars on arrival; or use credit/debit cards for purchases and to withdraw denars from ATM machines at the airport and in larger cities. Check with your bank to confirm ATM access abroad. We recommend bringing a backup card, as some ATM networks are more widely covered than others. If you lose your cards, contact your bank immediately.",
+  },
+];
+
 export default function Birthright() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -184,6 +247,17 @@ export default function Birthright() {
     gsap.fromTo("[data-bi='ft-item']", { x: -20, autoAlpha: 0 }, {
       x: 0, autoAlpha: 1, duration: 0.5, stagger: 0.07,
       scrollTrigger: { trigger: "[data-bi='freetime']", start: "top 85%" },
+    });
+  });
+
+  const helpfulRef = useGSAP((gsap) => {
+    gsap.fromTo("[data-bh='header']", { y: 30, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out",
+      scrollTrigger: { trigger: "[data-bh='header']", start: "top 88%" },
+    });
+    gsap.fromTo("[data-bh='item']", { y: 20, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.08,
+      scrollTrigger: { trigger: "[data-bh='list']", start: "top 85%" },
     });
   });
 
@@ -497,6 +571,53 @@ export default function Birthright() {
                 )}
               </div>
             ))}
+          </div>
+
+          {/* Helpful Information accordions */}
+          <div ref={helpfulRef} className="mb-16">
+            <div data-bh="header" className="mb-8">
+              <span className="accent-line" />
+              <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">Helpful Information</span>
+              <h3 className="font-editorial text-3xl font-bold mt-4">Prepare for your trip.</h3>
+            </div>
+            <div data-bh="list" className="divide-y divide-gray-200 border border-gray-200">
+              {helpfulInfo.map((entry, i) => (
+                <div key={i} data-bh="item">
+                  <button
+                    onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                    className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-gray-50 transition-colors duration-200 group"
+                  >
+                    <span className="text-sm font-semibold tracking-wide text-black group-hover:text-crimson-600 transition-colors duration-200">
+                      {entry.title}
+                    </span>
+                    <ChevronDown
+                      size={16}
+                      className={`text-gray-400 transition-transform duration-300 shrink-0 ml-4 ${openIndex === i ? "rotate-180 text-crimson-600" : ""}`}
+                    />
+                  </button>
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      openIndex === i ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+                    }`}
+                  >
+                    <div className="px-6 pb-6 bg-gray-50 border-t border-gray-100">
+                      {"items" in entry && entry.items ? (
+                        <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 pt-4">
+                          {entry.items.map((item, j) => (
+                            <li key={j} className="flex gap-2 text-sm text-gray-600">
+                              <span className="text-crimson-600 font-bold shrink-0 mt-0.5">+</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="pt-4 text-sm text-gray-600 leading-relaxed">{entry.content}</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Camp counselor note */}
