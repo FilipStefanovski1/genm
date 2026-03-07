@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Who We Are", href: "#about" },
   { label: "Programs", href: "#programs" },
   { label: "Birthright", href: "#birthright" },
+  { label: "Network", href: "#network" },
   { label: "Join", href: "#join" },
   { label: "Contact", href: "#footer" },
 ];
