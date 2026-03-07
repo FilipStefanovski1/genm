@@ -371,11 +371,13 @@ export default function Birthright() {
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/70">
           <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-black opacity-90" />
           <div className="absolute inset-0 flex items-center justify-end">
-            <div className="w-1/2 h-full bg-gradient-to-l from-gray-800/40 to-transparent flex items-center justify-center">
-              <div className="text-center text-gray-600 p-8">
-                <div className="text-xs tracking-widest uppercase mb-2">Replace with</div>
-                <div className="text-xs tracking-widest uppercase font-medium">/images/genm-ohrid.jpg</div>
-              </div>
+            <div className="w-1/2 h-full relative overflow-hidden">
+              <img
+                src="/images/genm-ohrid.jpg"
+                alt="Ohrid, Macedonia"
+                className="absolute inset-0 w-full h-full object-cover opacity-60"
+              />
+              <div className="absolute inset-0 bg-gradient-to-l from-transparent to-black/80" />
             </div>
           </div>
         </div>

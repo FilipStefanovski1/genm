@@ -130,11 +130,11 @@ export default function Programs() {
             onClick={() => scrollTo("birthright")}
           >
             <div className="img-frame aspect-[16/9] md:aspect-auto bg-gray-100 relative overflow-hidden min-h-[300px]">
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 flex items-end p-6">
-                <span className="text-xs text-gray-500 tracking-widest uppercase">
-                  {programs[0].imagePath}
-                </span>
-              </div>
+              <img
+                src={programs[0].imagePath}
+                alt={programs[0].title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
             </div>
 
@@ -171,11 +171,11 @@ export default function Programs() {
               className="group border border-gray-200 overflow-hidden hover:border-crimson-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer"
             >
               <div className="img-frame aspect-[4/3] bg-gray-100 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 flex items-end p-4">
-                  <span className="text-xs text-gray-400 tracking-widest uppercase">
-                    {program.imagePath}
-                  </span>
-                </div>
+                <img
+                  src={program.imagePath}
+                  alt={program.title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300" />
               </div>
 
