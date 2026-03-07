@@ -108,6 +108,77 @@ const costs = [
   { item: "Personal & miscellaneous items", note: "At your discretion", highlight: false },
 ];
 
+const faqItems = [
+  {
+    q: "What is Birthright Macedonia?",
+    a: "Birthright Macedonia is a unique program administered by the United Macedonian Diaspora (UMD) together with its partners in Macedonia, the Macedonian Center for International Cooperation (MCIC). It enables Macedonian youth worldwide to participate in a three-week summer internship experience in Macedonia, combining work placements with cultural immersion and housing with local families.",
+  },
+  {
+    q: "Where does Birthright Macedonia take place?",
+    a: "Summer Session 2026 will take place in Ohrid, the pearl of the Balkans and the touristic epicenter of the Republic of Macedonia. Bitola is subject to availability if five or more students sign up for the program.",
+  },
+  {
+    q: "How long is the Summer Session and when does it start?",
+    a: "The session runs 21 days, from June 26 through July 17, 2026. The application deadline is May 15, 2026. Enrollment is limited and all applications are processed on a first-come basis.",
+  },
+  {
+    q: "What ages are eligible to participate?",
+    a: "Participants must be 18 years of age or older. You must be 18 on the first day of the Birthright Macedonia Summer Session.",
+  },
+  {
+    q: "Do I have to be of Macedonian ancestry to attend?",
+    a: "Anyone of Macedonian ancestry is eligible to attend.",
+  },
+  {
+    q: "Do I need to speak Macedonian?",
+    a: "No language requirement exists. However, you will be exposed to the language as well as Macedonia's rich cultural heritage throughout the program.",
+  },
+  {
+    q: "Can I visit relatives and friends in Macedonia during the Summer Session?",
+    a: "Yes — during free time in the evenings and on weekends. Visits are not permitted during internship work hours or other scheduled program activities.",
+  },
+  {
+    q: "Can I live with my relatives in Macedonia during the Summer Session?",
+    a: "The program encourages independent living with a Host Family for full cultural immersion. However, arrangements with relatives are permitted, provided they are within the city limits of Ohrid. Any such arrangement is strictly private and outside the purview of Birthright Macedonia.",
+  },
+  {
+    q: "Do I have to attend all internship work and scheduled activities?",
+    a: "Yes, attendance is mandatory. The only exceptions are illness or hospitalization. Participants are expected to honor their commitment to their internship and to the program.",
+  },
+  {
+    q: "Where have previous participants completed their internships?",
+    a: "Past participants have interned in a wide range of fields including environmental advocacy, law and justice, technology, finance, veterinary medicine, healthcare, media production, and nonprofit development, in Skopje and Bitola.",
+  },
+  {
+    q: "Can I arrive early or stay longer than three weeks?",
+    a: "Yes, absolutely. All associated costs for early arrival and later departure are your responsibility.",
+  },
+  {
+    q: "Is there a limit to the number of times I can participate?",
+    a: "Yes. Participation limits exist to ensure first-time applicants have priority access to the program.",
+  },
+  {
+    q: "Can I volunteer to help with Birthright Macedonia after I return home?",
+    a: "Absolutely. As a member of Birthright Macedonia's alumni network, your assistance in promoting the program would be very welcome.",
+  },
+  {
+    q: "What if I get sick or injured during the Summer Session?",
+    a: "Seek immediate medical care and alert your assigned contact person right away. All participants must provide proof of adequate medical/accident/travel insurance as a condition of acceptance into the program.",
+  },
+  {
+    q: "Do I need spending money? How much should I bring?",
+    a: "Yes. Bring sufficient funds to cover free-time activities, personal items, and meals beyond what is provided by your Host Family. Credit cards are widely accepted in Macedonia, and ATMs are available at the airport and in larger cities.",
+  },
+  {
+    q: "Is there an application fee?",
+    a: "There is an Application Fee of $850 if paid on or before May 15, 2026. The fee is non-refundable upon acceptance. If you are not accepted, you will receive a full refund.",
+  },
+  {
+    q: "What are the most important dates to remember?",
+    a: "May 15, 2026 is the application deadline — it is also the final date to submit the $850 application fee and proof of medical insurance. The Summer Session runs June 26 – July 17, 2026. Enrollment is limited and applications are processed on a first-come, first-served basis.",
+  },
+];
+
 type HelpfulEntry =
   | { title: string; items: string[]; content?: never }
   | { title: string; content: string; items?: never };
@@ -172,6 +243,7 @@ const helpfulInfo: HelpfulEntry[] = [
 
 export default function Birthright() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -247,6 +319,17 @@ export default function Birthright() {
     gsap.fromTo("[data-bi='ft-item']", { x: -20, autoAlpha: 0 }, {
       x: 0, autoAlpha: 1, duration: 0.5, stagger: 0.07,
       scrollTrigger: { trigger: "[data-bi='freetime']", start: "top 85%" },
+    });
+  });
+
+  const faqRef = useGSAP((gsap) => {
+    gsap.fromTo("[data-bfaq='header']", { y: 30, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out",
+      scrollTrigger: { trigger: "[data-bfaq='header']", start: "top 88%" },
+    });
+    gsap.fromTo("[data-bfaq='item']", { y: 20, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05,
+      scrollTrigger: { trigger: "[data-bfaq='list']", start: "top 85%" },
     });
   });
 
@@ -613,6 +696,42 @@ export default function Birthright() {
                       ) : (
                         <p className="pt-4 text-sm text-gray-600 leading-relaxed">{entry.content}</p>
                       )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* FAQ accordions */}
+          <div ref={faqRef} className="mb-16">
+            <div data-bfaq="header" className="mb-8">
+              <span className="accent-line" />
+              <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">FAQ</span>
+              <h3 className="font-editorial text-3xl font-bold mt-4">Frequently asked questions.</h3>
+            </div>
+            <div data-bfaq="list" className="divide-y divide-gray-200 border border-gray-200">
+              {faqItems.map((faq, i) => (
+                <div key={i} data-bfaq="item">
+                  <button
+                    onClick={() => setOpenFaqIndex(openFaqIndex === i ? null : i)}
+                    className="w-full flex items-start justify-between px-6 py-5 text-left hover:bg-gray-50 transition-colors duration-200 group gap-4"
+                  >
+                    <span className="text-sm font-semibold tracking-wide text-black group-hover:text-crimson-600 transition-colors duration-200">
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      size={16}
+                      className={`text-gray-400 transition-transform duration-300 shrink-0 mt-0.5 ${openFaqIndex === i ? "rotate-180 text-crimson-600" : ""}`}
+                    />
+                  </button>
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      openFaqIndex === i ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                    }`}
+                  >
+                    <div className="px-6 pb-6 pt-1 bg-gray-50 border-t border-gray-100">
+                      <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
                     </div>
                   </div>
                 </div>
