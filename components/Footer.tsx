@@ -31,7 +31,7 @@ const footerLinks = [
         external: true,
       },
       { label: "Contact Us", href: "#footer" },
-      { label: "Apply — Birthright 2026", href: "#birthright" },
+      { label: "Apply: Birthright 2026", href: "#birthright" },
       { label: "Partner With Us", href: "#footer" },
     ],
   },
@@ -84,7 +84,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-gray-500 leading-relaxed max-w-xs mb-6">
-              Gen M connects ambitious young Macedonians from around the world —
+              Gen M connects ambitious young Macedonians from around the world,
               uniting heritage, vision, and leadership for a shared future.
             </p>
 
@@ -142,7 +142,7 @@ export default function Footer() {
             <div className="w-2 h-2 bg-crimson-600 rounded-full animate-pulse" />
             <p className="text-sm text-gray-600">
               <span className="font-semibold text-black">Birthright Macedonia 2026</span>
-              {" "}— Applications open.
+              {" "}· Applications open.
               <span className="text-crimson-600 font-medium"> Deadline: May 15, 2026.</span>
             </p>
           </div>
@@ -159,7 +159,7 @@ export default function Footer() {
       <div className="border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gray-400">
-            © {new Date().getFullYear()} Generation Macedonia — Gen M. All rights
+            © {new Date().getFullYear()} Generation Macedonia / Gen M. All rights
             reserved.
           </p>
           <div className="flex items-center gap-6">

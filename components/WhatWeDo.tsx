@@ -1,6 +1,6 @@
 "use client";
 
-import { useReveal } from "@/hooks/useReveal";
+import { useGSAP } from "@/hooks/useGSAP";
 
 const pillars = [
   {
@@ -21,7 +21,7 @@ const pillars = [
     number: "03",
     title: "Heritage",
     description:
-      "Preserve and celebrate Macedonian identity, culture, language, and history — keeping traditions alive across the diaspora.",
+      "Preserve and celebrate Macedonian identity, culture, language, and history, keeping traditions alive across the diaspora.",
     icon: "◉",
   },
   {
@@ -34,13 +34,33 @@ const pillars = [
 ];
 
 export default function WhatWeDo() {
-  const ref = useReveal();
+  const ref = useGSAP((gsap, ST) => {
+    // Header fades up
+    gsap.fromTo(
+      "[data-w='header']",
+      { y: 40, autoAlpha: 0 },
+      {
+        y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out",
+        scrollTrigger: { trigger: "[data-w='header']", start: "top 88%" },
+      }
+    );
+
+    // Cards stagger up
+    gsap.fromTo(
+      "[data-w='card']",
+      { y: 60, autoAlpha: 0 },
+      {
+        y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out", stagger: 0.12,
+        scrollTrigger: { trigger: "[data-w='cards']", start: "top 85%" },
+      }
+    );
+  });
 
   return (
     <section id="what-we-do" className="py-24 lg:py-32 bg-gray-50 border-t border-gray-200">
       <div ref={ref} className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="reveal grid lg:grid-cols-2 gap-8 mb-16 items-end">
+
+        <div data-w="header" className="grid lg:grid-cols-2 gap-8 mb-16 items-end">
           <div>
             <span className="accent-line" />
             <span className="text-xs font-medium tracking-[0.25em] uppercase text-crimson-600">
@@ -55,40 +75,30 @@ export default function WhatWeDo() {
           </div>
           <p className="text-gray-500 leading-relaxed lg:pb-2">
             Everything we build at Generation M is anchored in these four
-            commitments — principles that guide every program, initiative, and
+            commitments, principles that guide every program, initiative, and
             connection we foster.
           </p>
         </div>
 
-        {/* Pillar cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-200">
-          {pillars.map((pillar, i) => (
+        <div data-w="cards" className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-200">
+          {pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className={`reveal bg-white p-8 lg:p-10 group hover:bg-crimson-600 transition-colors duration-400 cursor-default`}
-              style={{ transitionDelay: `${i * 100}ms` }}
+              data-w="card"
+              className="bg-white p-8 lg:p-10 group hover:bg-crimson-600 transition-colors duration-500 cursor-default"
             >
-              {/* Number */}
-              <div className="text-xs font-mono text-gray-300 group-hover:text-crimson-200 mb-6 tracking-widest">
+              <div className="text-xs font-mono text-gray-300 group-hover:text-crimson-200 mb-6 tracking-widest transition-colors duration-300">
                 {pillar.number}
               </div>
-
-              {/* Icon */}
               <div className="text-3xl text-crimson-600 group-hover:text-white mb-6 transition-colors duration-300">
                 {pillar.icon}
               </div>
-
-              {/* Title */}
               <h3 className="font-editorial text-2xl font-bold mb-4 group-hover:text-white transition-colors duration-300">
                 {pillar.title}
               </h3>
-
-              {/* Description */}
               <p className="text-sm text-gray-500 leading-relaxed group-hover:text-crimson-100 transition-colors duration-300">
                 {pillar.description}
               </p>
-
-              {/* Bottom accent line */}
               <div className="mt-8 w-8 h-px bg-crimson-600 group-hover:bg-white group-hover:w-full transition-all duration-500" />
             </div>
           ))}
