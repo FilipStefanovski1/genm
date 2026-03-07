@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import { Instagram, Facebook, Linkedin } from "lucide-react";
+
 const footerLinks = [
   {
     label: "Navigate",
@@ -38,10 +41,21 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { label: "Instagram", href: "#", icon: "IG" },
-  { label: "Facebook", href: "#", icon: "FB" },
-  { label: "LinkedIn", href: "#", icon: "LI" },
-  { label: "Twitter / X", href: "#", icon: "X" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/genmacedonia/",
+    icon: <Instagram size={15} />,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/UnitedMacedonianDiaspora",
+    icon: <Facebook size={15} />,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/united-macedonian-diaspora/posts/?feedView=all",
+    icon: <Linkedin size={15} />,
+  },
 ];
 
 export default function Footer() {
@@ -66,21 +80,15 @@ export default function Footer() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Brand column */}
           <div className="lg:col-span-4">
-            {/* Logo */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-8 h-8 bg-crimson-600 flex items-center justify-center">
-                <span className="text-white text-sm font-bold tracking-tight">
-                  M
-                </span>
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-xs font-bold tracking-widest uppercase text-black">
-                  Generation
-                </span>
-                <span className="text-xs font-bold tracking-widest uppercase text-crimson-600">
-                  Macedonia
-                </span>
-              </div>
+            {/* Gen M logo */}
+            <div className="mb-6">
+              <Image
+                src="/images/genm-logo.png"
+                alt="Gen M — Generation Macedonia"
+                width={130}
+                height={44}
+                className="h-10 w-auto object-contain"
+              />
             </div>
 
             <p className="text-sm text-gray-500 leading-relaxed max-w-xs mb-6">
@@ -88,11 +96,15 @@ export default function Footer() {
               uniting heritage, vision, and leadership for a shared future.
             </p>
 
-            <div className="text-xs text-gray-400 leading-relaxed">
-              <p>A program of</p>
-              <p className="font-medium text-gray-600 mt-1">
-                United Macedonian Diaspora (UMD)
-              </p>
+            {/* UMD logo + label */}
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/umd-logo.png"
+                alt="United Macedonian Diaspora"
+                width={120}
+                height={40}
+                className="h-8 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-200"
+              />
             </div>
 
             {/* Social links */}
@@ -101,8 +113,10 @@ export default function Footer() {
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-8 h-8 border border-gray-300 flex items-center justify-center text-xs font-medium text-gray-500 hover:border-crimson-600 hover:text-crimson-600 hover:bg-red-50 transition-all duration-200"
+                  className="w-9 h-9 border border-gray-300 flex items-center justify-center text-gray-500 hover:border-crimson-600 hover:text-crimson-600 hover:bg-red-50 transition-all duration-200"
                 >
                   {social.icon}
                 </a>

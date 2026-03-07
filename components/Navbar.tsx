@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 
 const navLinks = [
   { label: "Home", href: "#hero" },
@@ -46,21 +47,16 @@ export default function Navbar() {
           {/* Logo */}
           <button
             onClick={() => handleNavClick("#hero")}
-            className="flex items-center gap-3 group"
+            className="flex items-center group"
           >
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 bg-crimson-600 flex items-center justify-center">
-                <span className="text-white text-xs font-bold tracking-tight">M</span>
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-xs font-bold tracking-widest uppercase text-black">
-                  Generation
-                </span>
-                <span className="text-xs font-bold tracking-widest uppercase text-crimson-600">
-                  Macedonia
-                </span>
-              </div>
-            </div>
+            <Image
+              src="/images/genm-logo.png"
+              alt="Gen M — Generation Macedonia"
+              width={110}
+              height={38}
+              className="h-9 w-auto object-contain"
+              priority
+            />
           </button>
 
           {/* Desktop nav */}
