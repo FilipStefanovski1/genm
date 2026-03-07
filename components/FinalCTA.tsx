@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { useGSAP } from "@/hooks/useGSAP";
 
 export default function FinalCTA() {
@@ -123,14 +124,13 @@ export default function FinalCTA() {
             <span className="text-xs text-gray-600 tracking-widest uppercase shrink-0">
               A program of
             </span>
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 bg-crimson-600 flex items-center justify-center">
-                <span className="text-white text-[10px] font-bold">U</span>
-              </div>
-              <span className="text-sm font-medium text-gray-400 tracking-wide">
-                United Macedonian Diaspora (UMD)
-              </span>
-            </div>
+            <Image
+              src="/images/umd-logo.png"
+              alt="United Macedonian Diaspora"
+              width={180}
+              height={60}
+              className="h-10 w-auto object-contain brightness-0 invert opacity-70 hover:opacity-100 transition-opacity duration-200"
+            />
           </div>
         </div>
       </div>
