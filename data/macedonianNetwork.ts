@@ -9,6 +9,7 @@ export interface MacedoniaPerson {
   expertise: string;
   bio: string;
   linkedin: string;
+  image?: string;
 }
 
 export const macedonianNetwork: MacedoniaPerson[] = [
@@ -155,5 +156,42 @@ export const macedonianNetwork: MacedoniaPerson[] = [
     expertise: "Healthcare",
     bio: "Specialist in internal medicine at Vienna General Hospital. Researcher in cardiovascular disease prevention and early intervention.",
     linkedin: "https://linkedin.com/in/",
+  },
+  {
+    id: "13",
+    firstName: "Despina",
+    lastName: "Krlevska",
+    location: "Skopje, Macedonia",
+    country: "Macedonia",
+    lat: 41.9965,
+    lng: 21.4230,
+    expertise: "Communications",
+    bio: "Communications strategist and media professional based in Skopje. Builds bridges between the Macedonian diaspora and homeland institutions.",
+    linkedin: "https://linkedin.com/in/",
+  },
+  {
+    id: "14",
+    firstName: "Filip",
+    lastName: "Stefanovski",
+    location: "Skopje, Macedonia",
+    country: "Macedonia",
+    lat: 42.0000,
+    lng: 21.4280,
+    expertise: "Technology",
+    bio: "Software engineer and entrepreneur based in Skopje. Passionate about connecting Macedonian talent with global opportunities through technology.",
+    linkedin: "https://linkedin.com/in/filipstefanovski",
+  },
+  {
+    id: "15",
+    firstName: "Anastasia",
+    lastName: "Naumovski",
+    location: "New York, USA",
+    country: "United States",
+    lat: 40.7148,
+    lng: -73.9990,
+    expertise: "Graphic Design",
+    bio: "Graphic designer based in New York City. Advocates for Macedonian artists on the international stage.",
+    linkedin: "https://linkedin.com/in/",
+    image: "/images/anastasia-naumovski.jpg",
   },
 ];

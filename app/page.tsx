@@ -16,12 +16,12 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
+      <GlobalMacedonianGlobe />
       <WhatWeDo />
       <Programs />
       <Birthright />
       <Gallery />
       <WhyJoin />
-      <GlobalMacedonianGlobe />
       <FinalCTA />
       <Footer />
     </main>

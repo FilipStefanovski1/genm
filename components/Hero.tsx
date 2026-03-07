@@ -192,14 +192,11 @@ export default function Hero() {
 
               {/* Main image */}
               <div className="img-frame relative w-full aspect-[4/5] bg-gray-100 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300 flex items-center justify-center">
-                  <div className="text-center text-gray-400">
-                    <div className="text-xs tracking-widest uppercase mb-2">Replace with</div>
-                    <div className="text-xs tracking-widest uppercase font-medium">
-                      /images/genm-hero-main.jpg
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src="/images/genm-hero-main.jpg"
+                  alt="Gen M hero"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
                 <div className="absolute bottom-0 left-0 right-0 h-1 bg-crimson-600" />
               </div>
 

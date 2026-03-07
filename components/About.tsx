@@ -72,14 +72,11 @@ export default function About() {
           <div data-a="image" className="lg:col-span-5">
             <div className="relative">
               <div className="img-frame w-full aspect-[3/4] bg-gray-100 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                  <div className="text-center text-gray-400 p-4">
-                    <div className="text-xs tracking-widest uppercase mb-2">Replace with</div>
-                    <div className="text-xs tracking-widest uppercase font-medium">
-                      /images/genm-community.jpg
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src="/images/genm-community.jpg"
+                  alt="Gen M community"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
                 <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-crimson-600" />
                 <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-crimson-600" />
               </div>
