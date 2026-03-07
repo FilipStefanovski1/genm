@@ -105,13 +105,6 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Bottom note */}
-        <div data-g="caption" className="mt-10 text-center">
-          <p className="text-xs text-gray-400 tracking-widest uppercase">
-            Replace placeholder images with real photography from{" "}
-            <span className="text-crimson-600 font-medium">/public/images/</span>
-          </p>
-        </div>
       </div>
     </section>
   );
