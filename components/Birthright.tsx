@@ -373,7 +373,7 @@ export default function Birthright() {
           <div className="absolute inset-0 flex items-center justify-end">
             <div className="w-1/2 h-full relative overflow-hidden">
               <img
-                src="/images/genm-ohrid.jpg"
+                src="/images/church-ohrid.jpg"
                 alt="Ohrid, Macedonia"
                 className="absolute inset-0 w-full h-full object-cover opacity-60"
               />
